@@ -1,0 +1,228 @@
+# ========================================
+# requirements.txt
+# ========================================
+python-telegram-bot==20.7
+sqlite3
+
+# ========================================
+# README.md
+# ========================================
+
+# 🤖 Bot de Lista Dinâmica para Telegram
+
+Bot completo para gerenciar listas de grupos/canais no Telegram com sistema de ranking, aprovação automática e envio programado.
+
+## 📋 Funcionalidades
+
+### Para Usuários:
+- ✅ Cadastro de grupos/canais
+- 📊 Sistema de ranking por popularidade
+- 📋 Recebimento automático de listas
+- 👥 Gerenciamento de grupos cadastrados
+- 🏆 Pontuação baseada em membros
+
+### Para Administradores:
+- ✅ Aprovar/rejeitar grupos pendentes
+- 📊 Estatísticas completas do bot
+- 📢 Broadcast para todos os usuários
+- 👥 Gerenciar todos os grupos
+- ⛔ Banir/desbanir usuários
+- 📈 Atualizar dados de grupos
+
+## 🚀 Instalação
+
+### 1. Clone o projeto ou baixe os arquivos
+
+### 2. Instale as dependências:
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure o bot:
+
+Edite o arquivo `config.py` e adicione:
+
+```python
+# Seu token do bot (obtido com @BotFather)
+BOT_TOKEN = "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
+
+# IDs dos administradores (use @userinfobot para descobrir seu ID)
+ADMIN_IDS = [123456789, 987654321]
+
+# Número mínimo de membros
+MIN_MEMBERS = 10
+```
+
+### 4. Execute o bot:
+```bash
+python main.py
+```
+
+## 📁 Estrutura de Arquivos
+
+```
+bot/
+├── main.py              # Arquivo principal do bot
+├── database.py          # Gerenciamento do banco de dados
+├── config.py            # Configurações
+├── admin_commands.py    # Comandos administrativos
+├── requirements.txt     # Dependências
+└── bot_database.db      # Banco de dados (criado automaticamente)
+```
+
+## 🎯 Como Usar
+
+### Comandos do Usuário:
+
+```
+/start - Iniciar o bot
+/menu - Abrir menu principal
+/adicionar - Cadastrar novo grupo/canal
+/meusgrupos - Ver grupos cadastrados
+/remover <id> - Remover um grupo
+/ranking - Ver ranking de popularidade
+/lista - Ver lista atual de grupos
+/ajuda - Mostrar ajuda
+```
+
+### Comandos do Admin:
+
+```
+/admin - Painel administrativo
+/aprovar <id> - Aprovar grupo pendente
+/rejeitar <id> [motivo] - Rejeitar grupo
+/stats - Ver estatísticas
+/broadcast <mensagem> - Enviar para todos
+/removergrupo <id> - Remover qualquer grupo
+/banir <user_id> - Banir usuário
+/desbanir <user_id> - Desbanir usuário
+/atualizarmembros <id> <numero> - Atualizar membros
+```
+
+## 🔧 Configurações Avançadas
+
+### Envio Automático de Listas
+
+Por padrão, o bot envia listas a cada 1 hora. Para mudar:
+
+```python
+# Em config.py
+BROADCAST_INTERVAL = 3600  # segundos (3600 = 1 hora)
+```
+
+### Horários Específicos
+
+Para enviar em horários específicos:
+
+```python
+# Em config.py
+SCHEDULED_TIMES = ["09:00", "15:00", "21:00"]
+```
+
+### Número Mínimo de Membros
+
+```python
+# Em config.py
+MIN_MEMBERS = 10  # Altere conforme necessário
+```
+
+### Limite de Grupos por Usuário
+
+```python
+# Em config.py
+MAX_GROUPS_PER_USER = 5
+```
+
+## 📊 Banco de Dados
+
+O bot usa SQLite3 e cria automaticamente as seguintes tabelas:
+
+- **users**: Dados dos usuários
+- **groups**: Grupos/canais cadastrados
+- **stats**: Estatísticas
+- **broadcasts**: Histórico de mensagens
+
+## 🔐 Segurança
+
+- Validação de links
+- Sistema de aprovação de grupos
+- Bloqueio de palavras proibidas
+- Sistema de banimento
+- Logs de atividades
+
+## 🆘 Solução de Problemas
+
+### Erro ao iniciar:
+- Verifique se o token está correto em `config.py`
+- Confirme que instalou todas as dependências
+
+### Bot não responde:
+- Verifique a conexão com a internet
+- Confirme que o token está ativo no @BotFather
+
+### Listas não são enviadas:
+- Verifique se há grupos aprovados
+- Confirme as configurações de BROADCAST_INTERVAL
+
+## 📝 Personalização
+
+### Mensagens Personalizadas
+
+Edite as mensagens em `config.py`:
+
+```python
+MESSAGES = {
+    'group_approved': "✅ Seu grupo foi aprovado!",
+    'group_rejected': "❌ Grupo rejeitado: {reason}",
+    # ...
+}
+```
+
+### Alterar Emojis e Textos
+
+Todos os textos e emojis podem ser personalizados nos arquivos .py
+
+## 🤝 Contribuindo
+
+Sinta-se à vontade para:
+- Reportar bugs
+- Sugerir melhorias
+- Enviar pull requests
+
+## 📄 Licença
+
+Este projeto é de código aberto.
+
+## 📞 Suporte
+
+Para suporte, entre em contato com os administradores do bot.
+
+## 🎉 Recursos Extras
+
+- Sistema de pontos
+- Ranking automático
+- Notificações para proprietários
+- Backup automático do banco
+- Logs detalhados
+- Rate limit protection
+
+## ⚡ Performance
+
+O bot foi otimizado para:
+- Lidar com milhares de usuários
+- Processar múltiplos grupos simultaneamente
+- Evitar rate limits do Telegram
+- Backup automático de dados
+
+## 🔄 Atualizações Futuras
+
+Recursos planejados:
+- [ ] Sistema de categorias
+- [ ] Estatísticas por usuário
+- [ ] API REST
+- [ ] Painel web
+- [ ] Integração com outras plataformas
+
+---
+
+**Desenvolvido com ❤️ para a comunidade Telegram**
